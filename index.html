@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老何的幸福方程式：從大腦重塑到生命工程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#006778', // 專業藍綠色
+                        secondary: '#2e8b57', // 活力綠
+                        accent: '#f0a500', // 強調色
+                        surface: '#f8f9fa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .nav-active {
+            color: #006778;
+            border-bottom: 2px solid #006778;
+        }
+        /* Chart container responsive fix */
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .chart-wrapper {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-md fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🧘‍♂️</span>
+                <a href="#" class="text-xl font-bold text-primary tracking-wide">老何的幸福方程式</a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#intro" class="nav-link py-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors">緣起</a>
+                <a href="#neuroscience" class="nav-link py-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors">正念冥想</a>
+                <a href="#permanent" class="nav-link py-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors">幸福方程式</a>
+                <a href="#author" class="nav-link py-2 text-sm font-medium text-gray-600 hover:text-primary transition-colors">關於老何</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-600 hover:text-primary focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#intro" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">緣起</a>
+                <a href="#neuroscience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">正念冥想</a>
+                <a href="#permanent" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">幸福方程式</a>
+                <a href="#author" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">關於老何</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="intro" class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-primary to-secondary text-white rounded-b-[3rem] shadow-xl">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="inline-block px-4 py-1 mb-4 rounded-full bg-white/20 backdrop-blur-sm text-sm font-semibold tracking-wider">
+                環工博士的跨界探索
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                從淨化污水到<br/><span class="text-accent">淨化心靈的工程</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-10 font-light">
+                「我們是否能像設計高效的工程系統一樣，為自己打造一套可持續、有韌性的幸福系統？」<br>
+                結合嚴謹的大腦神經科學與工程思維，這是老何為您建構的生命藍圖。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#neuroscience" class="px-8 py-3 bg-white text-primary font-bold rounded-full shadow-lg hover:bg-gray-100 transition transform hover:-translate-y-1">
+                    探索大腦科學
+                </a>
+                <a href="#permanent" class="px-8 py-3 bg-accent text-white font-bold rounded-full shadow-lg hover:bg-yellow-600 transition transform hover:-translate-y-1">
+                    PERMANENT 模型
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 py-12">
+
+        <!-- Section 1: Neuroscience (Merged with Practice) -->
+        <section id="neuroscience" class="section-content mb-24 scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-4 flex items-center justify-center gap-3">
+                    <span class="text-4xl">🧠</span> 正念冥想：大腦重塑與實踐效益
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    這不是玄學，而是可觀測的生理變化。從大腦結構的物理改變，到生活中實際的身心效益，正念是連結兩者的橋樑。
+                </p>
+            </div>
+
+            <!-- PART 1: Mechanism -->
+            <div class="mb-6 flex items-center gap-4">
+                <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm font-bold rounded-full">Part 1</span>
+                <h3 class="text-xl font-bold text-gray-700">科學機制：大腦如何改變？</h3>
+            </div>
+
+            <!-- Brain Structure Cards -->
+            <div class="mb-12">
+                <h4 class="text-lg font-semibold text-secondary mb-6 pl-4 border-l-4 border-secondary">結構的實質轉變</h4>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="brain-regions-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Brain Networks & Neurochemistry -->
+            <div class="grid lg:grid-cols-2 gap-10 mb-16">
+                <!-- Function/Networks -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-primary">
+                    <h3 class="text-2xl font-bold text-primary mb-6">功能網絡的優化</h3>
+                    <div class="space-y-6">
+                        <div class="p-4 bg-gray-50 rounded-xl">
+                            <h4 class="font-bold text-lg text-gray-800 mb-2">⬇️ 預設模式網絡 (DMN) 去活化</h4>
+                            <p class="text-gray-600 text-sm">DMN 與「心智遊蕩」、焦慮、反芻思考有關。正念能降低其過度活躍，減少大腦的「背景雜訊」。</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-xl">
+                            <h4 class="font-bold text-lg text-gray-800 mb-2">⬆️ 執行控制網絡 (ECN) 強化</h4>
+                            <p class="text-gray-600 text-sm">ECN 負責專注、決策與情緒調節。正念能強化此網絡，使我們從「自動駕駛」轉為「當下駕駛」。</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-xl">
+                            <h4 class="font-bold text-lg text-gray-800 mb-2">🔄 突顯網絡 (SN) 調節</h4>
+                            <p class="text-gray-600 text-sm">SN (包含腦島與前扣帶迴) 負責偵測重要訊息並協調 DMN 與 ECN 的切換。正念能優化此機制，讓我們更靈活地「覺察」分心並迅速「切換」回專注狀態。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neurochemistry & Waves -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-accent">
+                    <h3 class="text-2xl font-bold text-primary mb-6">化學與腦波的奧秘</h3>
+                    <div class="mb-6 grid grid-cols-2 gap-4">
+                        <div class="text-center p-3 bg-blue-50 rounded-lg">
+                            <div class="text-2xl mb-1">😊</div>
+                            <div class="font-bold text-gray-700">血清素</div>
+                            <div class="text-xs text-gray-500">幸福感提升</div>
+                        </div>
+                        <div class="text-center p-3 bg-blue-50 rounded-lg">
+                            <div class="text-2xl mb-1">🛡️</div>
+                            <div class="font-bold text-gray-700">皮質醇</div>
+                            <div class="text-xs text-gray-500">壓力荷爾蒙降低</div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="brainwaveChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-2">腦波從高壓 Beta 轉向放鬆 Alpha/Theta 的示意趨勢</p>
+                </div>
+            </div>
+
+            <!-- Separator -->
+            <div class="relative py-8 mb-8">
+                <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                    <div class="w-full border-t border-gray-200"></div>
+                </div>
+                <div class="relative flex justify-center">
+                    <span class="bg-surface px-4 text-gray-400 text-sm">從科學到應用</span>
+                </div>
+            </div>
+
+            <!-- PART 2: Practice Benefits (Moved from separate section) -->
+            <div class="mb-8 flex items-center gap-4 justify-center">
+                <span class="px-3 py-1 bg-accent/10 text-accent text-sm font-bold rounded-full">Part 2</span>
+                <h3 class="text-2xl font-bold text-gray-800">實踐效益與臨床應用</h3>
+            </div>
+            
+            <!-- Timeframe Comparison -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-2xl shadow border border-gray-100">
+                    <h3 class="text-xl font-bold text-secondary mb-4 flex items-center gap-2">
+                        <span>⏳</span> 短期練習效果 (數週)
+                    </h3>
+                    <ul class="space-y-3 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><span class="text-secondary">✓</span> <span>改變大腦活化形態，更平靜面對挫折。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-secondary">✓</span> <span>單次練習即可感受到平靜與警覺。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-secondary">✓</span> <span>海馬迴密度開始提升，杏仁核密度降低。</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow border border-gray-100">
+                    <h3 class="text-xl font-bold text-primary mb-4 flex items-center gap-2">
+                        <span>📅</span> 長期練習效果 (數年)
+                    </h3>
+                    <ul class="space-y-3 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2"><span class="text-primary">✓</span> <span>神經迴路結構性改變（用進廢退原則）。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-primary">✓</span> <span>DMN 預設模式網絡活動長期穩定下降。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-primary">✓</span> <span>如同鍛鍊出強韌的心理「肌肉」，具備高度情緒韌性。</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- New Immediate Practice Section -->
+            <div class="bg-yellow-50 border-l-8 border-accent rounded-r-xl p-6 md:p-8 mb-12 shadow-sm">
+                <div class="flex flex-col md:flex-row items-start gap-4">
+                    <div class="bg-white p-3 rounded-full shadow-sm shrink-0">
+                        <span class="text-3xl">🧘‍♂️</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">馬上練習：專注冥想 (Focused Attention)</h3>
+                        <p class="text-gray-600 mb-4 text-sm md:text-base">
+                            這就像是大腦的「重量訓練」。每一次發現分心並把注意力帶回來的過程，都在強化你的神經迴路。
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white/60 p-3 rounded border border-yellow-100">
+                                <strong class="text-accent block mb-1">1. 錨定 (Anchor)</strong>
+                                <span class="text-sm text-gray-600">找個舒服姿勢，將注意力輕柔地放在「呼吸」進出的感覺上。</span>
+                            </div>
+                            <div class="bg-white/60 p-3 rounded border border-yellow-100">
+                                <strong class="text-accent block mb-1">2. 遊蕩 (Wander)</strong>
+                                <span class="text-sm text-gray-600">過了一會，你會發現心思跑掉了（去想晚餐、工作）。這很正常！</span>
+                            </div>
+                            <div class="bg-white/60 p-3 rounded border border-yellow-100">
+                                <strong class="text-accent block mb-1">3. 覺察 (Notice)</strong>
+                                <span class="text-sm text-gray-600">意識到「啊！我分心了」。這就是「正念」覺醒的瞬間。</span>
+                            </div>
+                            <div class="bg-white/60 p-3 rounded border border-yellow-100">
+                                <strong class="text-accent block mb-1">4. 喚回 (Return)</strong>
+                                <span class="text-sm text-gray-600">不帶批判，溫柔但堅定地將注意力「帶回」呼吸。完成一次大腦鍛鍊。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinical Tabs -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="flex border-b border-gray-200 bg-gray-50 overflow-x-auto">
+                    <button class="tab-button px-6 py-4 text-sm font-medium text-primary border-b-2 border-primary bg-white focus:outline-none whitespace-nowrap" data-tab="mental">
+                        心理健康
+                    </button>
+                    <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-primary focus:outline-none whitespace-nowrap" data-tab="physical">
+                        生理健康
+                    </button>
+                    <button class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-primary focus:outline-none whitespace-nowrap" data-tab="wellbeing">
+                        整體幸福感
+                    </button>
+                </div>
+                <div class="p-8">
+                    <div id="mental-content" class="tab-content block">
+                        <h4 class="text-lg font-bold text-secondary mb-3">減輕焦慮與憂鬱</h4>
+                        <p class="text-gray-600">
+                            <strong class="text-gray-800">正念減壓 (MBSR)</strong> 是緩解慢性壓力與焦慮的黃金標準；<strong class="text-gray-800">正念認知療法 (MBCT)</strong> 則獲英國 NICE 推薦用於預防重度憂鬱症復發。這些臨床實證方法能顯著減少壓力荷爾蒙皮質醇的釋放，協助人們與情緒建立不批判的新關係。
+                        </p>
+                    </div>
+                    <div id="physical-content" class="tab-content hidden">
+                        <h4 class="text-lg font-bold text-secondary mb-3">免疫力、疼痛與睡眠</h4>
+                        <p class="text-gray-600">研究顯示正念能增加自然殺手細胞活性，提升免疫力。在疼痛管理上，能幫助舒緩慢性疼痛（如腰痛）。此外，睡前練習有助於大腦「關機」，顯著改善入睡困難。</p>
+                    </div>
+                    <div id="wellbeing-content" class="tab-content hidden">
+                        <h4 class="text-lg font-bold text-secondary mb-3">生活品質的躍升</h4>
+                        <p class="text-gray-600">這不僅是治療，更是「繁榮（Flourishing）」。透過減少對過去的悔恨與對未來的擔憂，正念讓我們真實地活在當下，培養出能夠承接生活挑戰的內在安穩。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: PERMANENT Model (The Software) -->
+        <section id="permanent" class="section-content mb-24 scroll-mt-24">
+            <div class="bg-gradient-to-br from-[#006778] to-[#004e5b] text-white p-10 rounded-3xl shadow-2xl mb-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">幸福的工程藍圖：PERMANENT 模型</h2>
+                <p class="text-cyan-100 max-w-3xl mx-auto text-lg">
+                    如同維護精密的環工系統，我們需要一套完整的架構來維護身心生態系。這九大基石缺一不可，彼此滋養。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- P -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-accent card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-accent/10 p-2 rounded-lg">🧘</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">P - 當下覺察</h3>
+                            <span class="text-xs text-gray-500">Present Moment Awareness</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>安裝「高敏感度監測儀」，客觀讀取情緒與思緒的原始數據，是做出智慧回應的基礎。</p>
+                    <div class="bg-yellow-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>每天3分鐘呼吸覺察，當思緒飄走時，溫柔地帶回來。
+                    </div>
+                </div>
+
+                <!-- E -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-secondary card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-secondary/10 p-2 rounded-lg">🎭</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">E - 情緒智能</h3>
+                            <span class="text-xs text-gray-500">Emotional Intelligence</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>情緒是系統的「實時反饋信號」。高EQ是避免系統過熱或崩潰的「控制閥」。</p>
+                    <div class="bg-green-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>設定情緒偵測點，深呼吸並為當下感受精確命名（如：焦慮、疲憊）。
+                    </div>
+                </div>
+
+                <!-- R -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-primary card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-primary/10 p-2 rounded-lg">🤝</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">R - 人際關係</h3>
+                            <span class="text-xs text-gray-500">Relationships</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>人際網絡是城市的「關鍵基礎設施」。感恩與同理心確保情感資源在網絡中順暢流動。</p>
+                    <div class="bg-cyan-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>啟動感恩雷達，每天真誠感謝身邊的一個人。
+                    </div>
+                </div>
+
+                <!-- M -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-accent card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-accent/10 p-2 rounded-lg">🌟</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">M - 生命意義</h3>
+                            <span class="text-xs text-gray-500">Meaning</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>定義人生系統的「核心功能」。你是為了什麼而被設計存在於這個世界？</p>
+                    <div class="bg-yellow-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>回想讓你進入「心流」的時刻，那裡藏著你的意義。
+                    </div>
+                </div>
+
+                <!-- A -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-secondary card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-secondary/10 p-2 rounded-lg">🏆</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">A - 成就感</h3>
+                            <span class="text-xs text-gray-500">Achievement</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>運用「專案管理」思維，將目標SMART化，監控進度，讓內在「成長引擎」高效運轉。</p>
+                    <div class="bg-green-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>規劃一件你能完成的「小事」，刻意感受完成後的自豪感。
+                    </div>
+                </div>
+
+                <!-- N -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-primary card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-primary/10 p-2 rounded-lg">😴</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">N - 充足睡眠</h3>
+                            <span class="text-xs text-gray-500">Needed Sleep</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>睡眠是系統每日必需的「停機維護」。犧牲睡眠等於強迫儀器超載，必導致效能下降。</p>
+                    <div class="bg-cyan-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>建立睡前放鬆儀式，打造五星級睡眠環境。
+                    </div>
+                </div>
+
+                <!-- E -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-accent card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-accent/10 p-2 rounded-lg">🏃</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">E - 規律運動</h3>
+                            <span class="text-xs text-gray-500">Exercise</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>久坐如機器「閒置鏽蝕」。運動是維持系統動能、強化結構強度的關鍵（如桌球！）。</p>
+                    <div class="bg-yellow-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>從「微行動」開始，選擇你願意一直做下去的運動。
+                    </div>
+                </div>
+
+                <!-- N -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-secondary card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-secondary/10 p-2 rounded-lg">🥗</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">N - 均衡營養</h3>
+                            <span class="text-xs text-gray-500">Nutrition</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>「垃圾進，垃圾出」。為你的生物引擎選擇「最佳燃料配比」，確保運轉穩定。</p>
+                    <div class="bg-green-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>擁抱正念飲食，細嚼慢嚥，連結身體的餓與飽。
+                    </div>
+                </div>
+
+                <!-- T -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-8 border-primary card-hover">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl bg-primary/10 p-2 rounded-lg">🧠</span>
+                        <div>
+                            <h3 class="font-bold text-xl text-primary">T - 積極思維</h3>
+                            <span class="text-xs text-gray-500">Thinking</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4"><strong>工程觀點：</strong>成長心態是先進的「作業系統(OS)」，能將失敗視為「除錯資訊(Debug)」，不斷自我升級。</p>
+                    <div class="bg-cyan-50 p-3 rounded text-xs text-gray-700">
+                        <strong>⚡ 馬上練習：</strong>覺察定型心態，改用「我『還沒』學會」的成長語言。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Author Section -->
+        <section id="author" class="bg-[#e9f5f2] rounded-3xl p-10 text-center scroll-mt-24">
+            <h2 class="text-2xl font-bold text-primary mb-8 flex items-center justify-center gap-2">
+                <span class="text-3xl">👨‍🏫</span> 關於作者：何俊明 博士
+            </h2>
+            <div class="flex flex-col md:flex-row items-center gap-8 max-w-4xl mx-auto">
+                <div class="w-40 h-40 shrink-0 relative">
+                    <!-- Placeholder for image if available, using a generic avatar styling -->
+                    <div class="w-full h-full rounded-full border-4 border-secondary bg-white flex items-center justify-center shadow-xl overflow-hidden">
+                        <span class="text-6xl">🎓</span>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        從嘉義田埂間的農家子弟，到國立台灣大學的環工博士；從鑽研污水處理的工程師，到跨足餐旅管理與探索內在心靈的大學教師。
+                    </p>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        何博士的旅程充滿了跨界與整合。他將嚴謹的工程邏輯應用於柔軟的心靈科學，並熱愛教學、研究與桌球。這份「PERMANENT 幸福方程式」正是他融合學術訓練與生命體驗的結晶。
+                    </p>
+                    <p class="text-gray-700 font-medium mt-4 flex items-center gap-2">
+                        <span>📧</span> 
+                        <span class="font-bold text-primary">Email:</span> 
+                        <a href="mailto:cmho29412050@gmail.com" class="text-gray-600 hover:text-primary hover:underline transition-colors">cmho29412050@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 py-10 text-center">
+        <div class="container mx-auto px-4">
+            <p class="mb-2 font-medium text-white">準備好開始設計你的幸福人生了嗎？</p>
+            <p class="text-sm opacity-75">&copy; 2025 何俊明博士。基於《一個環工博士的幸福方程式》與正念神經科學研究編製。</p>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-accent text-white p-4 rounded-full shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 hover:scale-110 z-40">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <script>
+        // --- 1. Navigation Logic ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth Scrolling & Active State
+        const sections = document.querySelectorAll('header, section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('nav-active');
+                }
+            });
+
+            // Back to top visibility
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                backToTop.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- 2. Brain Data Population ---
+        const brainRegions = [
+            { name: "海馬迴 (Hippocampus)", desc: "負責記憶與情緒調節。長期冥想可增加其灰質密度，提升學習力與抗壓性。", icon: "🧠" },
+            { name: "杏仁核 (Amygdala)", desc: "大腦的恐懼中心。冥想能降低其灰質密度與活躍度，減少焦慮與壓力反應。", icon: "😰" },
+            { name: "前額葉皮質 (PFC)", desc: "大腦的CEO。冥想能增加皮質厚度，增強決策、專注與衝動控制能力。", icon: "💡" },
+            { name: "腦島 (Insula)", desc: "負責自我覺察與同理心。冥想能增強其功能，幫助我們更敏銳地感知身體與他人。", icon: "💓" },
+            { name: "前扣帶迴 (ACC)", desc: "負責注意力調控與錯誤偵測。強化後能提升自我調節能力與專注穩定度。", icon: "🎯" },
+            { name: "顳頂交界區 (TPJ)", desc: "與同理心及觀點轉換有關。冥想能強化此區，幫助我們從更客觀的角度看事情。", icon: "👀" }
+        ];
+
+        const brainGrid = document.getElementById('brain-regions-grid');
+        brainRegions.forEach(region => {
+            const card = document.createElement('div');
+            card.className = "bg-white p-6 rounded-xl shadow-md border-b-4 border-secondary cursor-pointer card-hover group";
+            card.innerHTML = `
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-3xl group-hover:scale-110 transition-transform">${region.icon}</span>
+                    <h4 class="text-lg font-bold text-gray-800">${region.name}</h4>
+                </div>
+                <p class="text-gray-600 text-sm leading-relaxed">${region.desc}</p>
+            `;
+            brainGrid.appendChild(card);
+        });
+
+        // --- 3. Chart.js Brainwaves ---
+        const ctx = document.getElementById('brainwaveChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['日常壓力 (Beta)', '放鬆覺察 (Alpha)', '深度冥想 (Theta)', '高度整合 (Gamma)'],
+                datasets: [{
+                    label: '腦波活動趨勢',
+                    data: [80, 50, 40, 60], // Conceptual data
+                    borderColor: '#006778',
+                    backgroundColor: 'rgba(0, 103, 120, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#2e8b57',
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { display: false },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // --- 4. Tab Functionality ---
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                
+                // Update buttons
+                tabButtons.forEach(b => {
+                    b.classList.remove('text-primary', 'border-primary', 'bg-white');
+                    b.classList.add('text-gray-500', 'hover:text-primary');
+                });
+                btn.classList.remove('text-gray-500', 'hover:text-primary');
+                btn.classList.add('text-primary', 'border-primary', 'bg-white');
+
+                // Update content
+                tabContents.forEach(c => {
+                    c.classList.add('hidden');
+                    if (c.id === `${target}-content`) c.classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
